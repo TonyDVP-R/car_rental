@@ -1,0 +1,108 @@
+/**
+ * variables.css - Дизайн-токены и переменные приложения
+ * Современная эстетика в стиле Linear / Stripe / shadcn:
+ * Утончённая палитра Slate/Zinc с глубоким Indigo, премиальными тенями и мягкими микро-границами
+ */
+:root {
+  /* ===== Основная акцентная палитра (Electric Indigo) ===== */
+  --primary-50:  #eef2ff;
+  --primary-100: #e0e7ff;
+  --primary-200: #c7d2fe;
+  --primary-300: #a5b4fc;
+  --primary-400: #818cf8;
+  --primary-500: #6366f1;
+  --primary:     #4f46e5;
+  --primary-600: #4f46e5;
+  --primary-700: #4338ca;
+  --primary-800: #3730a3;
+  --primary-900: #312e81;
+  --primary-hover: #4338ca;
+  --primary-light: #f5f3ff;
+  --primary-glow: rgba(99, 102, 241, 0.16);
+
+  /* ===== Семантические статусы ===== */
+  --success:        #10b981;
+  --success-hover:  #059669;
+  --success-light:  #ecfdf5;
+  --success-border: #a7f3d0;
+  --success-text:   #065f46;
+
+  --danger:         #ef4444;
+  --danger-hover:   #dc2626;
+  --danger-light:   #fef2f2;
+  --danger-border:  #fecaca;
+  --danger-text:    #991b1b;
+
+  --warning:        #f59e0b;
+  --warning-hover:  #d97706;
+  --warning-light:  #fffbeb;
+  --warning-border: #fde68a;
+  --warning-text:   #92400e;
+
+  --info:           #0ea5e9;
+  --info-hover:     #0284c7;
+  --info-light:     #f0f9ff;
+  --info-border:    #bae6fd;
+  --info-text:      #0369a1;
+
+  --secondary:        #64748b;
+  --secondary-hover:  #475569;
+  --secondary-light:  #f8fafc;
+
+  /* ===== Поверхности и фон (SaaS Slate Canvas) ===== */
+  --bg-body:          #f8fafc;
+  --bg-canvas:        #f1f5f9;
+  --bg-card:          #ffffff;
+  --bg-card-subtle:   #fafbfc;
+  --bg-sidebar:       #090d16;
+  --bg-sidebar-hover: #131b2e;
+  --bg-input:         #ffffff;
+  --bg-input-hover:   #f8fafc;
+
+  /* ===== Текст и типографика ===== */
+  --text-main:        #0f172a;
+  --text-secondary:   #475569;
+  --text-muted:       #94a3b8;
+  --text-dim:         #cbd5e1;
+  --text-inverse:     #ffffff;
+
+  /* ===== Границы и разделители ===== */
+  --border-color:        #e2e8f0;
+  --border-color-subtle: #f1f5f9;
+  --border-color-strong: #cbd5e1;
+  --border-focus:        #6366f1;
+
+  /* ===== Премиальные тени (двухуровневые + мягкие) ===== */
+  --shadow-xs: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
+  --shadow-sm: 0 1px 3px 0 rgba(15, 23, 42, 0.06), 0 1px 2px -1px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.07), 0 2px 4px -2px rgba(15, 23, 42, 0.05);
+  --shadow-lg: 0 10px 15px -3px rgba(15, 23, 42, 0.08), 0 4px 6px -4px rgba(15, 23, 42, 0.04);
+  --shadow-xl: 0 20px 25px -5px rgba(15, 23, 42, 0.1), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+  --shadow-2xl: 0 25px 50px -12px rgba(15, 23, 42, 0.18);
+  --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.04), 0 0 0 1px rgba(15, 23, 42, 0.06);
+  --shadow-card-hover: 0 8px 24px -4px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(15, 23, 42, 0.08);
+
+  /* ===== Радиусы закругления ===== */
+  --radius-xs:   4px;
+  --radius-sm:   6px;
+  --radius-md:   10px;
+  --radius-lg:   12px;
+  --radius-xl:   16px;
+  --radius-2xl:  20px;
+  --radius-full: 9999px;
+
+  /* ===== Геометрия макета ===== */
+  --sidebar-width: 260px;
+  --topbar-height: 64px;
+
+  /* ===== Анимации и переходы ===== */
+  --transition-fast:   0.12s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-speed:  0.18s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow:   0.35s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* ===== Glassmorphism ===== */
+  --glass-bg:       rgba(255, 255, 255, 0.82);
+  --glass-blur:     blur(12px);
+  --glass-border:   rgba(226, 232, 240, 0.8);
+}

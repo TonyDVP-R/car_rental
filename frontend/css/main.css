@@ -1,0 +1,9 @@
+/**
+ * main.css - Мастер-стили, объединяющие модульные таблицы стилей
+ * v=3.5: Фотографии автомобилей и стаж сотрудников
+ */
+@import './variables.css?v=3.5';
+@import './base.css?v=3.5';
+@import './layout.css?v=3.5';
+@import './components.css?v=3.5';
+@import './views.css?v=3.5';

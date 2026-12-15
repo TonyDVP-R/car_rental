@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoRental — Панель управления арендой</title>
+  
+  <!-- Шрифт Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Модульные стили -->
+  <link rel="stylesheet" href="./css/main.css?v=3.5">
+</head>
+<body>
+  <!-- Главный каркас приложения (Single Page Application) -->
+  <div class="app-layout">
+    
+    <!-- Контейнер боковой панели навигации (рендерится через Sidebar.js) -->
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <!-- Затемнение для мобильного сайдбара -->
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <!-- Основная рабочая область -->
+    <div class="main-wrapper">
+      <!-- Верхний бар (рендерится через Header.js) -->
+      <header class="topbar" id="topbar"></header>
+
+      <!-- Динамический контейнер активного экрана (рендерится через HashRouter и Views) -->
+      <main class="content-area" id="app-content" role="main"></main>
+    </div>
+  </div>
+
+  <!-- Корневые точки монтирования порталов для Модалок и Тостов -->
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-container" aria-live="polite"></div>
+
+  <!-- Точка входа в модульное JavaScript-приложение -->
+  <script type="module" src="./js/app.js?v=3.5"></script>
+</body>
+</html>
