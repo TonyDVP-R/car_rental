@@ -1,4 +1,5 @@
 import os
+import sys
 from pathlib import Path
 from urllib.parse import quote_plus
 
@@ -9,11 +10,25 @@ from sqlalchemy.orm import declarative_base, sessionmaker
 from config import settings
 
 
+def get_resource_dir() -> Path:
+    """Return directory containing bundled read-only assets (e.g. frontend)."""
+    if getattr(sys, "frozen", False) and hasattr(sys, "_MEIPASS"):
+        return Path(sys._MEIPASS)
+    return Path(__file__).resolve().parent
+
+
 def get_data_dir() -> Path:
-    """Return a writable folder for local SQLite fallback (project root first, AppData if read-only)."""
+    """Return persistent writable folder for SQLite DB and uploads."""
+    if getattr(sys, "frozen", False):
+        root = Path(os.environ.get("LOCALAPPDATA", Path.home() / "AppData" / "Local"))
+        data_dir = root / "CarRental"
+        data_dir.mkdir(parents=True, exist_ok=True)
+        return data_dir
+
     project_dir = Path(__file__).resolve().parent
     if os.access(project_dir, os.W_OK):
         return project_dir
+
     root = Path(os.environ.get("LOCALAPPDATA", Path.home() / "AppData" / "Local"))
     data_dir = root / "CarRental"
     data_dir.mkdir(parents=True, exist_ok=True)

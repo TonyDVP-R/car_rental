@@ -41,9 +41,9 @@ class CarCreate(BaseModel):
     photo_url: str | None = Field(None, max_length=500)
 
 class CarUpdate(BaseModel):
-    brand: str = Field(None, min_length=2, max_length=50)
-    model: str = Field(None, min_length=2, max_length=50)
-    price_per_day: Decimal = Field(None, gt=0)
+    brand: str | None = Field(None, min_length=2, max_length=50)
+    model: str | None = Field(None, min_length=2, max_length=50)
+    price_per_day: Decimal | None = Field(None, gt=0)
     year: int | None = None
     mileage_km: int | None = None
     license_plate: str | None = Field(None, max_length=20)
@@ -64,18 +64,18 @@ class CarQueryParams(QueryParams):
 class ClientResponse(BaseModel):
     client_id: int
     full_name: str
-    phone: str
+    phone: str | None = None
 
     class Config:
         from_attributes = True
 
 class ClientCreate(BaseModel):
     full_name: str = Field(min_length=6, max_length=100)
-    phone: str | None = Field(None, max_length=13)
+    phone: str | None = Field(None, min_length=9, max_length=13)
 
 class ClientUpdate(BaseModel):
-    full_name: str = Field(None, min_length=6, max_length=100)
-    phone: str = Field(None, min_length=9, max_length=13)
+    full_name: str | None = Field(None, min_length=6, max_length=100)
+    phone: str | None = Field(None, min_length=9, max_length=13)
 
 class ClientQueryParams(QueryParams):
     pass
@@ -155,7 +155,7 @@ class OrderResponse(BaseModel):
   employee: EmployeeResponse | None = None
   services: list[ServiceResponse] = []
   service_ids: list[int] = []
-  total_price: Decimal
+  total_price: Decimal | None = Decimal("0.00")
 
   class Config:
     from_attributes = True

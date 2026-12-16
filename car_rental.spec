@@ -6,6 +6,7 @@ binaries = []
 hiddenimports = []
 for package in (
     "fastapi", "starlette", "sqlalchemy", "pydantic", "pydantic_core",
+    "pydantic_settings", "dotenv", "pymysql",
     "uvicorn", "anyio", "click", "h11", "annotated_types",
 ):
     package_datas, package_binaries, package_hidden = collect_all(package)

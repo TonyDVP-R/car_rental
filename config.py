@@ -1,3 +1,4 @@
+from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -10,5 +11,16 @@ class Settings(BaseSettings):
 
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
+    @field_validator("DB_PORT", mode="before")
+    @classmethod
+    def coerce_port(cls, v):
+        try:
+            return int(v)
+        except (TypeError, ValueError):
+            return 3306
 
-settings = Settings()
+
+try:
+    settings = Settings()
+except Exception:
+    settings = Settings.model_construct()

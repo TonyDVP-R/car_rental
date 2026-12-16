@@ -1,8 +1,8 @@
 from contextlib import asynccontextmanager
-from pathlib import Path
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
+from database import get_data_dir, get_resource_dir
 from db_init import init_database
 from routers import cars, clients, orders, services, employees
 from handlers.exception_handlers import register_exception_handlers
@@ -40,10 +40,10 @@ app.include_router(orders.router)
 app.include_router(services.router)
 app.include_router(employees.router)
 
-UPLOADS_DIR = Path(__file__).resolve().parent / "uploads"
+UPLOADS_DIR = get_data_dir() / "uploads"
 (UPLOADS_DIR / "cars").mkdir(parents=True, exist_ok=True)
 app.mount("/uploads", StaticFiles(directory=UPLOADS_DIR), name="uploads")
 
-FRONTEND_DIR = Path(__file__).resolve().parent / "frontend"
+FRONTEND_DIR = get_resource_dir() / "frontend"
 if FRONTEND_DIR.exists():
     app.mount("/", StaticFiles(directory=FRONTEND_DIR, html=True), name="frontend")

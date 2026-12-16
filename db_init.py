@@ -1,14 +1,42 @@
 from datetime import date
 from decimal import Decimal
-from sqlalchemy import func
+from sqlalchemy import func, inspect, text
 
 from database import Base, SessionLocal, engine
 import models as md
 
 
+def _ensure_columns() -> None:
+    """Safely add newly introduced columns if upgrading an older database file."""
+    inspector = inspect(engine)
+    tables = set(inspector.get_table_names())
+
+    migrations = {
+        "k_car": {
+            "year": "INTEGER",
+            "mileage_km": "INTEGER",
+            "license_plate": "VARCHAR(20)",
+            "photo_url": "VARCHAR(500)",
+        },
+        "k_employees": {
+            "experience_years": "INTEGER DEFAULT 0",
+        },
+    }
+
+    with engine.begin() as conn:
+        for table_name, cols in migrations.items():
+            if table_name not in tables:
+                continue
+            existing = {col["name"] for col in inspector.get_columns(table_name)}
+            for col_name, col_type in cols.items():
+                if col_name not in existing:
+                    conn.execute(text(f"ALTER TABLE {table_name} ADD COLUMN {col_name} {col_type}"))
+
+
 def init_database() -> None:
     """Create missing tables and populate starter data if the database is completely empty."""
     Base.metadata.create_all(bind=engine)
+    _ensure_columns()
 
     db = SessionLocal()
     try:
